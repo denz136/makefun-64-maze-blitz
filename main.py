@@ -67,12 +67,14 @@ def solve(inp):
     return ("\n".join(out) + "\n").encode()
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    for path in sorted(glob.glob("/input/*.in")):
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    for path in sorted(glob.glob(os.path.join(in_dir, "*.in"))):
         with open(path, "rb") as f:
             data = f.read()
         fn = os.path.basename(path).rsplit(".", 1)[0]
-        with open(os.path.join("/output", fn + ".out"), "wb") as f:
+        with open(os.path.join(out_dir, fn + ".out"), "wb") as f:
             f.write(solve(data))
 
 main()
